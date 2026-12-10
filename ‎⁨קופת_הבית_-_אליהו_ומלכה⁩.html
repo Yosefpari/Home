@@ -1,0 +1,2458 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>קופת הבית</title>
+
+  <!-- iOS PWA / Add to Home Screen Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="קופת הבית" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" content="#F2F2F7" id="meta-theme-color" />
+  <link rel="apple-touch-icon" id="apple-touch-icon-link" href="" />
+  <link rel="manifest" id="pwa-manifest-link" href="" />
+
+  <style>
+    /* ==========================================================================
+       1. iOS DESIGN TOKENS & THEMING (Light & Dark Mode)
+       ========================================================================== */
+    :root {
+      --bg-grouped: #F2F2F7;
+      --bg-card: #FFFFFF;
+      --bg-secondary: #EFEFF4;
+      --bg-tertiary: #E5E5EA;
+      --bg-glass: rgba(242, 242, 247, 0.78);
+      --bg-glass-strong: rgba(255, 255, 255, 0.85);
+      --text-primary: #000000;
+      --text-secondary: #6C6C70;
+      --text-tertiary: #8E8E93;
+      --separator: rgba(60, 60, 67, 0.14);
+      --ios-blue: #007AFF;
+      --ios-blue-soft: rgba(0, 122, 255, 0.12);
+      --ios-green: #34C759;
+      --ios-green-soft: rgba(52, 199, 89, 0.14);
+      --ios-red: #FF3B30;
+      --ios-red-soft: rgba(255, 59, 48, 0.12);
+      --ios-orange: #FF9500;
+      --ios-orange-soft: rgba(255, 149, 0, 0.14);
+      --ios-purple: #AF52DE;
+      --ios-purple-soft: rgba(175, 82, 222, 0.14);
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --shadow-sheet: 0 -8px 32px rgba(0, 0, 0, 0.18);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --font-ios: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-grouped: #000000;
+        --bg-card: #1C1C1E;
+        --bg-secondary: #2C2C2E;
+        --bg-tertiary: #3A3A3C;
+        --bg-glass: rgba(28, 28, 30, 0.78);
+        --bg-glass-strong: rgba(28, 28, 30, 0.9);
+        --text-primary: #FFFFFF;
+        --text-secondary: #AEAEB2;
+        --text-tertiary: #8E8E93;
+        --separator: rgba(84, 84, 88, 0.42);
+        --ios-blue: #0A84FF;
+        --ios-blue-soft: rgba(10, 132, 255, 0.2);
+        --ios-green: #30D158;
+        --ios-green-soft: rgba(48, 209, 88, 0.2);
+        --ios-red: #FF453A;
+        --ios-red-soft: rgba(255, 69, 58, 0.2);
+        --ios-orange: #FF9F0A;
+        --ios-orange-soft: rgba(255, 159, 10, 0.2);
+        --ios-purple: #BF5AF2;
+        --ios-purple-soft: rgba(191, 90, 242, 0.2);
+        --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.35);
+        --shadow-sheet: 0 -8px 36px rgba(0, 0, 0, 0.65);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg-grouped: #000000;
+      --bg-card: #1C1C1E;
+      --bg-secondary: #2C2C2E;
+      --bg-tertiary: #3A3A3C;
+      --bg-glass: rgba(28, 28, 30, 0.78);
+      --bg-glass-strong: rgba(28, 28, 30, 0.9);
+      --text-primary: #FFFFFF;
+      --text-secondary: #AEAEB2;
+      --text-tertiary: #8E8E93;
+      --separator: rgba(84, 84, 88, 0.42);
+      --ios-blue: #0A84FF;
+      --ios-blue-soft: rgba(10, 132, 255, 0.2);
+      --ios-green: #30D158;
+      --ios-green-soft: rgba(48, 209, 88, 0.2);
+      --ios-red: #FF453A;
+      --ios-red-soft: rgba(255, 69, 58, 0.2);
+      --ios-orange: #FF9F0A;
+      --ios-orange-soft: rgba(255, 159, 10, 0.2);
+      --ios-purple: #BF5AF2;
+      --ios-purple-soft: rgba(191, 90, 242, 0.2);
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --shadow-sheet: 0 -8px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ==========================================================================
+       2. BASE RESET & ACCESSIBILITY
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-ios);
+      background-color: var(--bg-grouped);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100%;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.14s ease, background-color 0.18s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .top-nav, .bottom-tabs {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background-color: var(--bg-card) !important;
+      }
+    }
+
+    /* ==========================================================================
+       3. LAYOUT: TOP NAV, MAIN SCROLL, BOTTOM TABS
+       ========================================================================== */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding-top: calc(var(--safe-top) + 10px);
+      padding-bottom: 10px;
+      padding-inline: 16px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 0.5px solid var(--separator);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      min-height: 32px;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .sync-pill.synced .sync-dot { background: var(--ios-green); }
+    .sync-pill.synced { color: var(--ios-green); background: var(--ios-green-soft); }
+    .sync-pill.syncing .sync-dot { background: var(--ios-blue); animation: pulse 1s infinite; }
+    .sync-pill.syncing { color: var(--ios-blue); background: var(--ios-blue-soft); }
+    .sync-pill.offline .sync-dot { background: var(--ios-orange); }
+    .sync-pill.offline { color: var(--ios-orange); background: var(--ios-orange-soft); }
+    .sync-pill.local .sync-dot { background: var(--text-tertiary); }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 18px;
+    }
+
+    .app-main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding-top: calc(var(--safe-top) + 72px);
+      padding-bottom: calc(var(--safe-bottom) + 96px);
+      padding-inline: 16px;
+    }
+
+    .bottom-tabs {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding-bottom: calc(var(--safe-bottom) + 6px);
+      padding-top: 8px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-top: 0.5px solid var(--separator);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .tab-btn {
+      flex: 1;
+      max-width: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 48px;
+      color: var(--text-tertiary);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      color: var(--ios-blue);
+    }
+
+    .tab-btn svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* ==========================================================================
+       4. CARDS, HERO, TYPOGRAPHY & CONTROLS
+       ========================================================================== */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 26px rgba(0, 122, 255, 0.24);
+    }
+
+    .hero-card.fund-hero {
+      background: linear-gradient(135deg, #1C1C1E 0%, #2C2C2E 100%);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+    }
+
+    .hero-label {
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.86;
+      margin-bottom: 4px;
+    }
+
+    .hero-big {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-sub {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 4px 10px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 50px;
+      border-radius: var(--radius-md);
+      background: var(--ios-blue);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+    }
+
+    .btn-danger-soft {
+      background: var(--ios-red-soft);
+      color: var(--ios-red);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 34px;
+    }
+
+    .btn-danger-confirm {
+      background: var(--ios-red) !important;
+      color: #FFFFFF !important;
+    }
+
+    .ios-input, .ios-select {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--separator);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      padding: 10px 12px;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .ios-input:focus, .ios-select:focus {
+      border-color: var(--ios-blue);
+      background: var(--bg-card);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    /* ==========================================================================
+       5. BUDGET ITEM CARD
+       ========================================================================== */
+    .budget-item {
+      position: relative;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px 14px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      border-right: 5px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .budget-item.is-paid {
+      border-right-color: var(--ios-green);
+    }
+
+    .budget-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .budget-name-input {
+      flex: 1;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: transparent;
+      border: none;
+      padding: 4px 0;
+      outline: none;
+      min-width: 0;
+    }
+
+    .budget-name-input:focus {
+      border-bottom: 1.5px solid var(--ios-blue);
+    }
+
+    .monthly-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ios-blue);
+      background: var(--ios-blue-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .budget-controls {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .amount-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .amount-wrap span {
+      position: absolute;
+      right: 12px;
+      color: var(--text-secondary);
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .amount-wrap input {
+      padding-right: 28px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .paid-valid-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ios-green);
+      background: var(--ios-green-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .payer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .payer-btn {
+      min-height: 40px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .payer-btn.active-unpaid {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .payer-btn.active-paid {
+      background: var(--ios-green);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       6. FUND SCREEN: MONTH PICKER, PARTNERS, ACTIONS, CATEGORIES, TX LIST
+       ========================================================================== */
+    .month-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .month-nav-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      font-size: 18px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .month-label {
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      flex: 1;
+    }
+
+    .partner-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 360px) {
+      .partner-grid { grid-template-columns: 1fr; }
+    }
+
+    .partner-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .partner-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .partner-nums {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--bg-secondary);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--ios-blue);
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill.complete { background: var(--ios-green); }
+    .progress-fill.short { background: var(--ios-orange); }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .status-pill.ok { background: var(--ios-green-soft); color: var(--ios-green); }
+    .status-pill.short { background: var(--ios-orange-soft); color: var(--ios-orange); }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .action-tile {
+      min-height: 74px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-card);
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .action-tile .tile-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .cat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 0.5px solid var(--separator);
+      gap: 8px;
+    }
+
+    .cat-row:last-child { border-bottom: none; }
+
+    .cat-name { font-size: 15px; font-weight: 600; }
+    .cat-meta { font-size: 12px; color: var(--text-secondary); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .cat-bal { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .cat-bal.neg { color: var(--ios-red); }
+    .cat-bal.pos { color: var(--ios-green); }
+
+    .tx-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 0.5px solid var(--separator);
+    }
+
+    .tx-row:last-child { border-bottom: none; }
+
+    .tx-info { flex: 1; min-width: 0; }
+    .tx-title { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .tx-sub { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+
+    .badge-exc {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--ios-purple-soft);
+      color: var(--ios-purple);
+    }
+
+    .tx-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+
+    .tx-amt {
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .tx-amt.pos { color: var(--ios-green); }
+    .tx-amt.neg { color: var(--text-primary); }
+
+    .exc-summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--ios-purple-soft);
+      color: var(--ios-purple);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    /* ==========================================================================
+       7. iOS BOTTOM SHEET (with Pointer Events Drag-to-Dismiss)
+       ========================================================================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      background: var(--bg-card);
+      border-radius: 24px 24px 0 0;
+      box-shadow: var(--shadow-sheet);
+      padding-bottom: calc(var(--safe-bottom) + 20px);
+      transform: translateY(100%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sheet-backdrop.open .sheet-panel {
+      transform: translateY(0);
+    }
+
+    .sheet-panel.dragging {
+      transition: none !important;
+    }
+
+    .sheet-handle-area {
+      padding: 12px 0 8px;
+      display: flex;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--bg-tertiary);
+    }
+
+    .sheet-header {
+      padding: 4px 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 0.5px solid var(--separator);
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .sheet-body {
+      padding: 16px 20px 8px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* ==========================================================================
+       8. PASSCODE GATE & TOAST
+       ========================================================================== */
+    .gate-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--bg-grouped);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border-radius: 26px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .gate-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #007AFF, #5856D6);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin: 0 auto 14px;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 64px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 300;
+      background: rgba(28, 28, 30, 0.92);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-secondary);
+      padding: 3px;
+      border-radius: 11px;
+      gap: 3px;
+    }
+
+    .segmented button {
+      min-height: 36px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .segmented button.active {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+
+    .sql-box {
+      direction: ltr;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: var(--bg-secondary);
+      padding: 10px;
+      border-radius: 10px;
+      max-height: 150px;
+      overflow: auto;
+      white-space: pre;
+      margin-bottom: 8px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Passcode Gate (First Launch) -->
+  <div id="gate-screen" class="gate-screen hidden">
+    <div class="gate-card">
+      <div class="gate-icon">🏠</div>
+      <h1 style="text-align:center; font-size:24px; margin:0 0 6px; letter-spacing:-0.02em;">קופת הבית</h1>
+      <p style="text-align:center; font-size:14px; color:var(--text-secondary); margin:0 0 20px;">
+        הזינו קוד סודי משותף לשני המכשירים לסנכרון מאובטח
+      </p>
+
+      <div class="field-group">
+        <label class="field-label" for="gate-passcode">קוד סודי משותף (לפחות 4 תווים)</label>
+        <input id="gate-passcode" class="ios-input" type="password" inputmode="text" placeholder="למשל: 2580 או מילה סודית" autocomplete="off" />
+      </div>
+
+      <details id="gate-sb-details" style="margin-bottom:16px;">
+        <summary style="font-size:13px; font-weight:600; color:var(--ios-blue); cursor:pointer; padding:6px 0;">
+          הגדרות חיבור Supabase (אופציונלי)
+        </summary>
+        <div style="margin-top:10px;">
+          <div class="field-group">
+            <label class="field-label" for="gate-sb-url">Project URL</label>
+            <input id="gate-sb-url" class="ios-input" dir="ltr" type="url" placeholder="https://xxxx.supabase.co" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="gate-sb-key">Anon Public Key</label>
+            <input id="gate-sb-key" class="ios-input" dir="ltr" type="text" placeholder="eyJhbGciOi..." />
+          </div>
+        </div>
+      </details>
+
+      <button id="gate-enter-btn" class="btn-primary" style="margin-bottom:10px;">כניסה והתחלת סנכרון</button>
+      <button id="gate-local-btn" class="btn-secondary">התחל במצב מקומי (ללא ענן)</button>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-nav">
+    <h1 class="nav-title" id="nav-title">תקציב הבית</h1>
+    <div class="nav-actions">
+      <button id="sync-pill" class="sync-pill local" title="לחץ לסנכרון מיידי">
+        <span class="sync-dot"></span>
+        <span id="sync-label">מצב מקומי</span>
+      </button>
+      <button id="open-settings-btn" class="icon-btn" aria-label="הגדרות">⚙️</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main">
+    <!-- TAB 1: BUDGET -->
+    <section id="screen-budget"></section>
+
+    <!-- TAB 2: FUND -->
+    <section id="screen-fund" class="hidden"></section>
+  </main>
+
+  <!-- Bottom Tab Bar -->
+  <nav class="bottom-tabs" aria-label="ניווט ראשי">
+    <button class="tab-btn active" data-tab="budget">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+        <line x1="7" y1="9" x2="17" y2="9"></line>
+        <line x1="7" y1="13" x2="13" y2="13"></line>
+      </svg>
+      <span>תקציב</span>
+    </button>
+    <button class="tab-btn" data-tab="fund">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
+        <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+      </svg>
+      <span>קופה</span>
+    </button>
+  </nav>
+
+  <!-- Reusable iOS Bottom Sheet -->
+  <div id="sheet-backdrop" class="sheet-backdrop" aria-hidden="true">
+    <div id="sheet-panel" class="sheet-panel" role="dialog" aria-modal="true">
+      <div id="sheet-handle-area" class="sheet-handle-area">
+        <div class="sheet-handle"></div>
+      </div>
+      <div class="sheet-header">
+        <h2 id="sheet-title" class="sheet-title"></h2>
+        <button id="sheet-close-btn" class="icon-btn" style="width:32px;height:32px;font-size:15px;" aria-label="סגור">✕</button>
+      </div>
+      <div id="sheet-body" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       SUPABASE CONFIGURATION (Edit here or inside the App Settings)
+       ========================================================================== */
+    const SUPABASE_CONFIG = {
+      url: '',     // להדביק כאן את ה-Project URL מ-Supabase (או להגדיר מתוך האפליקציה)
+      anonKey: ''  // להדביק כאן את ה-anon public key מ-Supabase
+    };
+
+    /* ==========================================================================
+       SQL SETUP SCRIPT (For 1-Click Copy in Settings)
+       ========================================================================== */
+    const SUPABASE_SQL = `-- 1. טבלת סנכרון מאובטחת
+create table if not exists public.household_records (
+  room_hash text not null,
+  record_id text not null,
+  record_type text not null,
+  payload jsonb not null default '{}'::jsonb,
+  updated_at bigint not null,
+  deleted boolean not null default false,
+  primary key (room_hash, record_id)
+);
+
+alter table public.household_records enable row level security;
+-- חסימת גישה ישירה לטבלה (הגישה רק דרך פונקציות RPC עם room_hash)
+drop policy if exists "deny_all" on public.household_records;
+create policy "deny_all" on public.household_records for all using (false);
+
+-- 2. פונקציית דחיפת שינויים (LWW)
+create or replace function public.sync_push(p_room_hash text, p_records jsonb)
+returns void language plpgsql security definer as $$
+declare
+  rec jsonb;
+begin
+  for rec in select * from jsonb_array_elements(p_records) loop
+    insert into public.household_records (room_hash, record_id, record_type, payload, updated_at, deleted)
+    values (
+      p_room_hash,
+      rec->>'record_id',
+      rec->>'record_type',
+      coalesce(rec->'payload', '{}'::jsonb),
+      (rec->>'updated_at')::bigint,
+      coalesce((rec->>'deleted')::boolean, false)
+    )
+    on conflict (room_hash, record_id) do update
+    set record_type = excluded.record_type,
+        payload = excluded.payload,
+        updated_at = excluded.updated_at,
+        deleted = excluded.deleted
+    where excluded.updated_at >= public.household_records.updated_at;
+  end loop;
+end;
+$$;
+
+-- 3. פונקציית משיכת שינויים
+create or replace function public.sync_pull(p_room_hash text, p_since bigint)
+returns table (
+  record_id text,
+  record_type text,
+  payload jsonb,
+  updated_at bigint,
+  deleted boolean
+) language sql security definer as $$
+  select record_id, record_type, payload, updated_at, deleted
+  from public.household_records
+  where room_hash = p_room_hash and updated_at > p_since
+  order by updated_at asc;
+$$;`;
+
+    /* ==========================================================================
+       CONSTANTS & FREQUENCY DEFINITIONS
+       ========================================================================== */
+    const FREQUENCIES = [
+      { id: 'weekly',     label: 'כל שבוע',      toMonthly: a => a * 52 / 12 },
+      { id: 'biweekly',   label: 'כל שבועיים',   toMonthly: a => a * 26 / 12 },
+      { id: 'monthly',    label: 'כל חודש',      toMonthly: a => a },
+      { id: 'bimonthly',  label: 'כל חודשיים',   toMonthly: a => a / 2 },
+      { id: 'quarterly',  label: 'כל 3 חודשים',  toMonthly: a => a / 3 },
+      { id: 'semiannual', label: 'כל חצי שנה',   toMonthly: a => a / 6 },
+      { id: 'yearly',     label: 'פעם בשנה',     toMonthly: a => a / 12 }
+    ];
+
+    const DEFAULT_BUDGET_ITEMS = [
+      { id: 'bi_rent',       name: 'שכירות',          amount: 5500, freq: 'monthly',    order: 1 },
+      { id: 'bi_schools',    name: 'בתי ספר וגנים',   amount: 1800, freq: 'monthly',    order: 2 },
+      { id: 'bi_electric',   name: 'חשמל',            amount: 900,  freq: 'bimonthly',  order: 3 },
+      { id: 'bi_water',      name: 'מים',             amount: 320,  freq: 'bimonthly',  order: 4 },
+      { id: 'bi_arnona',     name: 'ארנונה',          amount: 750,  freq: 'bimonthly',  order: 5 },
+      { id: 'bi_groceries',  name: 'קניות חודשיות',   amount: 2400, freq: 'monthly',    order: 6 },
+      { id: 'bi_topups',     name: 'השלמות קניה',     amount: 350,  freq: 'weekly',     order: 7 },
+      { id: 'bi_clothes',    name: 'ביגוד לילדים',    amount: 900,  freq: 'quarterly',  order: 8 }
+    ];
+
+    const HEB_MONTHS = [
+      'ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני',
+      'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'
+    ];
+
+    const LS = {
+      RECORDS:   'hb_records_v1',
+      PENDING:   'hb_pending_v1',
+      LAST_SYNC: 'hb_last_sync_v1',
+      ROOM_HASH: 'hb_room_hash_v1',
+      SB_URL:    'hb_sb_url_v1',
+      SB_KEY:    'hb_sb_key_v1',
+      THEME:     'hb_theme_v1',
+      LOCAL:     'hb_local_mode_v1'
+    };
+
+    /* ==========================================================================
+       APPLICATION STATE
+       ========================================================================== */
+    const state = {
+      tab: 'budget',
+      selectedMonth: getCurrentMonthStr(),
+      records: {},
+      pendingSync: new Set(),
+      lastSyncTs: 0,
+      roomHash: '',
+      syncStatus: 'local', // 'synced' | 'syncing' | 'offline' | 'local'
+      isSyncing: false,
+      deleteConfirmId: null,
+      deleteConfirmTimer: null
+    };
+
+    /* ==========================================================================
+       DATE & FORMATTING HELPERS
+       ========================================================================== */
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getCurrentMonthStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function formatMonthHebrew(ym) {
+      const [y, m] = ym.split('-').map(Number);
+      return `${HEB_MONTHS[(m || 1) - 1]} ${y}`;
+    }
+
+    function shiftMonth(ym, delta) {
+      const [y, m] = ym.split('-').map(Number);
+      const d = new Date(y, m - 1 + delta, 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function monthsBetweenInclusive(startYM, endYM) {
+      const [sy, sm] = startYM.split('-').map(Number);
+      const [ey, em] = endYM.split('-').map(Number);
+      const diff = (ey - sy) * 12 + (em - sm) + 1;
+      return Math.max(1, diff);
+    }
+
+    function formatILS(num) {
+      const n = Number(num) || 0;
+      const abs = Math.abs(n);
+      const str = abs.toLocaleString('he-IL', { maximumFractionDigits: 0 });
+      return (n < 0 ? '-' : '') + '₪' + str;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function getMonthlyAmount(amount, freqId) {
+      const f = FREQUENCIES.find(x => x.id === freqId) || FREQUENCIES[2];
+      return f.toMonthly(Number(amount) || 0);
+    }
+
+    function computeValidUntil(paidDateStr, freqId) {
+      const [y, m, d] = paidDateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      let end;
+      if (freqId === 'weekly') {
+        // End of current week (Saturday)
+        const daysToSat = 6 - dt.getDay();
+        end = new Date(y, m - 1, d + daysToSat);
+      } else if (freqId === 'biweekly') {
+        end = new Date(y, m - 1, d + 13);
+      } else if (freqId === 'monthly') {
+        end = new Date(y, m, 0);
+      } else if (freqId === 'bimonthly') {
+        end = new Date(y, m + 1, 0);
+      } else if (freqId === 'quarterly') {
+        end = new Date(y, m + 2, 0);
+      } else if (freqId === 'semiannual') {
+        end = new Date(y, m + 5, 0);
+      } else {
+        // yearly
+        end = new Date(y, m + 11, 0);
+      }
+      return `${end.getFullYear()}-${String(end.getMonth() + 1).padStart(2, '0')}-${String(end.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatShortDate(dateStr) {
+      if (!dateStr) return '';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return `${d}/${m}/${String(y).slice(-2)}`;
+    }
+
+    function formatValidUntilLabel(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return `עד ${d} ב${HEB_MONTHS[m - 1]} ${y}`;
+    }
+
+    /* ==========================================================================
+       SHA-256 HASHING (WebCrypto + Pure JS Fallback)
+       ========================================================================== */
+    async function sha256Hex(message) {
+      if (window.crypto && window.crypto.subtle) {
+        try {
+          const data = new TextEncoder().encode(message);
+          const hashBuf = await crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        } catch (e) { /* fallback below */ }
+      }
+      // Pure JS SHA-256 fallback for non-HTTPS contexts
+      const K = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      const rrot = (n, x) => (x >>> n) | (x << (32 - n));
+      const bytes = Array.from(new TextEncoder().encode(message));
+      const bitLen = bytes.length * 8;
+      bytes.push(0x80);
+      while ((bytes.length % 64) !== 56) bytes.push(0);
+      for (let i = 7; i >= 0; i--) bytes.push((bitLen / Math.pow(2, i * 8)) & 0xff);
+      let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+      for (let i = 0; i < bytes.length; i += 64) {
+        const W = new Array(64);
+        for (let t = 0; t < 16; t++) {
+          W[t] = (bytes[i+t*4]<<24)|(bytes[i+t*4+1]<<16)|(bytes[i+t*4+2]<<8)|bytes[i+t*4+3];
+        }
+        for (let t = 16; t < 64; t++) {
+          const s0 = rrot(7, W[t-15]) ^ rrot(18, W[t-15]) ^ (W[t-15] >>> 3);
+          const s1 = rrot(17, W[t-2]) ^ rrot(19, W[t-2]) ^ (W[t-2] >>> 10);
+          W[t] = (W[t-16] + s0 + W[t-7] + s1) | 0;
+        }
+        let [a,b,c,d,e,f,g,h] = H;
+        for (let t = 0; t < 64; t++) {
+          const S1 = rrot(6, e) ^ rrot(11, e) ^ rrot(25, e);
+          const ch = (e & f) ^ ((~e) & g);
+          const t1 = (h + S1 + ch + K[t] + W[t]) | 0;
+          const S0 = rrot(2, a) ^ rrot(13, a) ^ rrot(22, a);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) | 0;
+          h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+        }
+        H = H.map((v, idx) => (v + [a,b,c,d,e,f,g,h][idx]) | 0);
+      }
+      return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
+    }
+
+    /* ==========================================================================
+       STORAGE & ENTITY-LEVEL LWW RECORD MANAGEMENT
+       ========================================================================== */
+    function getSupabaseCreds() {
+      const url = (localStorage.getItem(LS.SB_URL) || SUPABASE_CONFIG.url || '').trim().replace(/\/$/, '');
+      const key = (localStorage.getItem(LS.SB_KEY) || SUPABASE_CONFIG.anonKey || '').trim();
+      return { url, key };
+    }
+
+    function loadLocalData() {
+      try {
+        const raw = localStorage.getItem(LS.RECORDS);
+        state.records = raw ? JSON.parse(raw) : {};
+        const pend = localStorage.getItem(LS.PENDING);
+        state.pendingSync = new Set(pend ? JSON.parse(pend) : []);
+        state.lastSyncTs = Number(localStorage.getItem(LS.LAST_SYNC) || 0);
+        state.roomHash = localStorage.getItem(LS.ROOM_HASH) || '';
+      } catch (e) {
+        state.records = {};
+        state.pendingSync = new Set();
+      }
+    }
+
+    function persistLocalData() {
+      try {
+        localStorage.setItem(LS.RECORDS, JSON.stringify(state.records));
+        localStorage.setItem(LS.PENDING, JSON.stringify(Array.from(state.pendingSync)));
+        localStorage.setItem(LS.LAST_SYNC, String(state.lastSyncTs));
+      } catch (e) {
+        showToast('שגיאה בשמירה מקומית');
+      }
+    }
+
+    function upsertRecord(recordId, recordType, payload, deleted = false) {
+      state.records[recordId] = {
+        record_id: recordId,
+        record_type: recordType,
+        payload,
+        updated_at: Date.now(),
+        deleted
+      };
+      state.pendingSync.add(recordId);
+      persistLocalData();
+      scheduleSync();
+    }
+
+    function ensureDefaultsIfEmpty() {
+      if (!state.records['app_settings']) {
+        upsertRecord('app_settings', 'settings', {
+          user1Name: 'אליהו',
+          user2Name: 'מלכה',
+          startMonth: getCurrentMonthStr()
+        });
+      }
+      const hasBudget = Object.values(state.records).some(r => r.record_type === 'budget_item');
+      if (!hasBudget) {
+        DEFAULT_BUDGET_ITEMS.forEach(item => {
+          upsertRecord(item.id, 'budget_item', {
+            name: item.name,
+            amount: item.amount,
+            freq: item.freq,
+            order: item.order
+          });
+        });
+      }
+    }
+
+    function getSettings() {
+      const rec = state.records['app_settings'];
+      return rec && rec.payload ? rec.payload : {
+        user1Name: 'אליהו',
+        user2Name: 'מלכה',
+        startMonth: getCurrentMonthStr()
+      };
+    }
+
+    function getBudgetItems() {
+      return Object.values(state.records)
+        .filter(r => r.record_type === 'budget_item' && !r.deleted)
+        .sort((a, b) => (a.payload.order || 0) - (b.payload.order || 0));
+    }
+
+    function getPayments() {
+      return Object.values(state.records)
+        .filter(r => r.record_type === 'payment' && !r.deleted);
+    }
+
+    function getTransactions() {
+      return Object.values(state.records)
+        .filter(r => r.record_type === 'transaction' && !r.deleted);
+    }
+
+    function getActivePaymentForItem(itemId) {
+      const today = getTodayStr();
+      const matches = getPayments()
+        .filter(p => p.payload.itemId === itemId && p.payload.validUntil >= today)
+        .sort((a, b) => b.updated_at - a.updated_at);
+      return matches[0] || null;
+    }
+
+    /* ==========================================================================
+       SUPABASE SYNC ENGINE (RPC sync_push + sync_pull)
+       ========================================================================== */
+    let syncDebounce = null;
+    function scheduleSync() {
+      clearTimeout(syncDebounce);
+      syncDebounce = setTimeout(() => syncNow(), 350);
+    }
+
+    function updateSyncPill(status, text) {
+      state.syncStatus = status;
+      const pill = document.getElementById('sync-pill');
+      const label = document.getElementById('sync-label');
+      if (!pill || !label) return;
+      pill.className = `sync-pill ${status}`;
+      label.textContent = text;
+    }
+
+    async function syncNow(manual = false) {
+      const { url, key } = getSupabaseCreds();
+      if (!url || !key || !state.roomHash) {
+        updateSyncPill('local', 'מצב מקומי');
+        if (manual) showToast('מצב מקומי פעיל — הגדר Supabase בהגדרות');
+        return;
+      }
+      if (!navigator.onLine) {
+        updateSyncPill('offline', 'לא מקוון (נשמר מקומית)');
+        if (manual) showToast('אין חיבור אינטרנט — השינויים שמורים מקומית');
+        return;
+      }
+      if (state.isSyncing) return;
+
+      state.isSyncing = true;
+      updateSyncPill('syncing', 'מסנכרן...');
+
+      try {
+        const headers = {
+          'Content-Type': 'application/json',
+          'apikey': key,
+          'Authorization': `Bearer ${key}`
+        };
+
+        // 1. Push pending local changes
+        if (state.pendingSync.size > 0) {
+          const toPush = Array.from(state.pendingSync)
+            .map(id => state.records[id])
+            .filter(Boolean);
+
+          if (toPush.length > 0) {
+            const pushRes = await fetch(`${url}/rest/v1/rpc/sync_push`, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                p_room_hash: state.roomHash,
+                p_records: toPush
+              })
+            });
+            if (!pushRes.ok) throw new Error('Push failed: ' + pushRes.status);
+          }
+          state.pendingSync.clear();
+        }
+
+        // 2. Pull remote changes since lastSyncTs
+        const pullRes = await fetch(`${url}/rest/v1/rpc/sync_pull`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            p_room_hash: state.roomHash,
+            p_since: state.lastSyncTs
+          })
+        });
+        if (!pullRes.ok) throw new Error('Pull failed: ' + pullRes.status);
+
+        const remoteRecords = await pullRes.json();
+        let changed = false;
+        let maxTs = state.lastSyncTs;
+
+        if (Array.isArray(remoteRecords)) {
+          for (const rec of remoteRecords) {
+            const local = state.records[rec.record_id];
+            if (!local || rec.updated_at >= local.updated_at) {
+              state.records[rec.record_id] = rec;
+              changed = true;
+            }
+            if (rec.updated_at > maxTs) maxTs = rec.updated_at;
+          }
+        }
+
+        state.lastSyncTs = maxTs;
+        persistLocalData();
+        updateSyncPill('synced', 'מסונכרן');
+
+        if (changed) renderAll();
+        if (manual) showToast('הנתונים מסונכרנים ✓');
+      } catch (err) {
+        console.warn('Sync error:', err);
+        updateSyncPill('offline', 'לא מקוון (נשמר מקומית)');
+        if (manual) showToast('שגיאת סנכרון — בדוק הגדרות Supabase');
+      } finally {
+        state.isSyncing = false;
+      }
+    }
+
+    /* ==========================================================================
+       ACCOUNTING CALCULATIONS
+       ========================================================================== */
+    function computeAccounting() {
+      const items = getBudgetItems();
+      const payments = getPayments();
+      const txs = getTransactions();
+      const settings = getSettings();
+
+      const totalMonthlyBudget = items.reduce((sum, it) => sum + getMonthlyAmount(it.payload.amount, it.payload.freq), 0);
+      const perPartnerMonthly = totalMonthlyBudget / 2;
+
+      let totalDeposited = 0;
+      let totalSpent = 0;
+
+      // Deposits & Expenses & Exceptionals
+      txs.forEach(t => {
+        const p = t.payload;
+        const amt = Number(p.amount) || 0;
+        if (p.txType === 'deposit') {
+          totalDeposited += amt;
+        } else if (p.txType === 'expense') {
+          totalSpent += amt;
+        } else if (p.txType === 'exceptional') {
+          totalSpent += amt;
+          if (p.payer === 'user1' || p.payer === 'user2') {
+            totalDeposited += amt;
+          }
+        }
+      });
+
+      // Budget Item Payments
+      payments.forEach(pay => {
+        const p = pay.payload;
+        const amt = Number(p.amount) || 0;
+        totalSpent += amt;
+        if (p.payer === 'user1' || p.payer === 'user2') {
+          totalDeposited += amt;
+        }
+      });
+
+      const fundBalance = totalDeposited - totalSpent;
+
+      // Selected Month Partner Contributions
+      const selMonth = state.selectedMonth;
+      const partnerMonth = { user1: 0, user2: 0 };
+
+      txs.forEach(t => {
+        const p = t.payload;
+        if (!p.date || !p.date.startsWith(selMonth)) return;
+        const amt = Number(p.amount) || 0;
+        if (p.txType === 'deposit' && (p.payer === 'user1' || p.payer === 'user2')) {
+          partnerMonth[p.payer] += amt;
+        } else if (p.txType === 'exceptional' && (p.payer === 'user1' || p.payer === 'user2')) {
+          partnerMonth[p.payer] += amt;
+        }
+      });
+
+      payments.forEach(pay => {
+        const p = pay.payload;
+        if (!p.paidAt || !p.paidAt.startsWith(selMonth)) return;
+        if (p.payer === 'user1' || p.payer === 'user2') {
+          partnerMonth[p.payer] += Number(p.amount) || 0;
+        }
+      });
+
+      // Category Status (from startMonth to current month inclusive)
+      const monthsElapsed = monthsBetweenInclusive(settings.startMonth || getCurrentMonthStr(), getCurrentMonthStr());
+      const categoryStatus = items.map(it => {
+        const monthly = getMonthlyAmount(it.payload.amount, it.payload.freq);
+        const allocated = monthly * monthsElapsed;
+        const paidDirect = payments
+          .filter(p => p.payload.itemId === it.record_id)
+          .reduce((s, p) => s + (Number(p.payload.amount) || 0), 0);
+        const extraExp = txs
+          .filter(t => t.payload.txType === 'expense' && t.payload.itemId === it.record_id)
+          .reduce((s, t) => s + (Number(t.payload.amount) || 0), 0);
+        const spent = paidDirect + extraExp;
+        return {
+          id: it.record_id,
+          name: it.payload.name,
+          allocated,
+          spent,
+          balance: allocated - spent
+        };
+      });
+
+      // Selected Month Unified Transactions List
+      const monthEvents = [];
+      let monthExceptionalTotal = 0;
+      let allExceptionalTotal = 0;
+
+      txs.forEach(t => {
+        const p = t.payload;
+        if (p.txType === 'exceptional') allExceptionalTotal += Number(p.amount) || 0;
+        if (!p.date || !p.date.startsWith(selMonth)) return;
+        if (p.txType === 'exceptional') monthExceptionalTotal += Number(p.amount) || 0;
+        monthEvents.push({
+          recordId: t.record_id,
+          recordType: 'transaction',
+          date: p.date,
+          txType: p.txType,
+          payload: p,
+          updatedAt: t.updated_at
+        });
+      });
+
+      payments.forEach(pay => {
+        const p = pay.payload;
+        if (!p.paidAt || !p.paidAt.startsWith(selMonth)) return;
+        const itemRec = state.records[p.itemId];
+        monthEvents.push({
+          recordId: pay.record_id,
+          recordType: 'payment',
+          date: p.paidAt,
+          txType: 'budget_payment',
+          payload: { ...p, itemName: itemRec ? itemRec.payload.name : 'סעיף תקציב' },
+          updatedAt: pay.updated_at
+        });
+      });
+
+      monthEvents.sort((a, b) => b.date.localeCompare(a.date) || b.updatedAt - a.updatedAt);
+
+      return {
+        totalMonthlyBudget,
+        perPartnerMonthly,
+        totalDeposited,
+        totalSpent,
+        fundBalance,
+        partnerMonth,
+        monthsElapsed,
+        categoryStatus,
+        monthEvents,
+        monthExceptionalTotal,
+        allExceptionalTotal
+      };
+    }
+
+    /* ==========================================================================
+       RENDERING: SCREEN 1 (BUDGET) & SCREEN 2 (FUND)
+       ========================================================================== */
+    function renderAll() {
+      renderBudgetScreen();
+      renderFundScreen();
+    }
+
+    function renderBudgetScreen() {
+      const el = document.getElementById('screen-budget');
+      const settings = getSettings();
+      const items = getBudgetItems();
+      const acc = computeAccounting();
+
+      const itemsHtml = items.map(it => {
+        const p = it.payload;
+        const monthly = getMonthlyAmount(p.amount, p.freq);
+        const activePay = getActivePaymentForItem(it.record_id);
+        const status = activePay ? activePay.payload.payer : 'unpaid';
+        const isPaid = status !== 'unpaid';
+
+        const freqOptions = FREQUENCIES.map(f =>
+          `<option value="${f.id}" ${p.freq === f.id ? 'selected' : ''}>${f.label}</option>`
+        ).join('');
+
+        const delConfirm = state.deleteConfirmId === it.record_id;
+
+        return `
+          <div class="budget-item ${isPaid ? 'is-paid' : ''}" data-item-id="${it.record_id}">
+            <div class="budget-top">
+              <input class="budget-name-input" type="text" value="${escapeHtml(p.name)}"
+                onchange="handleItemEdit('${it.record_id}', 'name', this.value)" aria-label="שם סעיף" />
+              <span class="monthly-badge">${formatILS(monthly)} / חודש</span>
+              <button class="btn-danger-soft ${delConfirm ? 'btn-danger-confirm' : ''}"
+                onclick="handleTwoTapDelete('${it.record_id}', 'budget_item')">
+                ${delConfirm ? 'אישור מחיקה?' : 'מחק'}
+              </button>
+            </div>
+
+            <div class="budget-controls">
+              <div class="amount-wrap">
+                <span>₪</span>
+                <input class="ios-input" type="number" inputmode="decimal" step="any" min="0"
+                  value="${p.amount}" onchange="handleItemEdit('${it.record_id}', 'amount', this.value)" aria-label="סכום" />
+              </div>
+              <select class="ios-select" onchange="handleItemEdit('${it.record_id}', 'freq', this.value)" aria-label="תדירות">
+                ${freqOptions}
+              </select>
+            </div>
+
+            ${isPaid ? `<div class="paid-valid-tag">✓ שולם (${formatValidUntilLabel(activePay.payload.validUntil)})</div>` : ''}
+
+            <div class="payer-grid">
+              <button class="payer-btn ${status === 'unpaid' ? 'active-unpaid' : ''}"
+                onclick="handleItemPayment('${it.record_id}', 'unpaid')">לא שולם</button>
+              <button class="payer-btn ${status === 'fund' ? 'active-paid' : ''}"
+                onclick="handleItemPayment('${it.record_id}', 'fund')">שולם מהקופה</button>
+              <button class="payer-btn ${status === 'user1' ? 'active-paid' : ''}"
+                onclick="handleItemPayment('${it.record_id}', 'user1')">שולם ע״י ${escapeHtml(settings.user1Name)}</button>
+              <button class="payer-btn ${status === 'user2' ? 'active-paid' : ''}"
+                onclick="handleItemPayment('${it.record_id}', 'user2')">שולם ע״י ${escapeHtml(settings.user2Name)}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      el.innerHTML = `
+        <div class="hero-card">
+          <div class="hero-label">הפקדה חודשית לכל אחד (${escapeHtml(settings.user1Name)} / ${escapeHtml(settings.user2Name)})</div>
+          <div class="hero-big">${formatILS(acc.perPartnerMonthly)}</div>
+          <div class="hero-sub">
+            <span>סך תקציב חודשי כולל</span>
+            <strong style="font-size:18px; font-variant-numeric:tabular-nums;">${formatILS(acc.totalMonthlyBudget)}</strong>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title">סעיפי תקציב (${items.length})</h2>
+        </div>
+
+        ${itemsHtml}
+
+        <button class="btn-primary" style="margin-top:6px;" onclick="openAddBudgetItemSheet()">
+          + הוסף סעיף תקציב
+        </button>
+      `;
+    }
+
+    function renderFundScreen() {
+      const el = document.getElementById('screen-fund');
+      const settings = getSettings();
+      const acc = computeAccounting();
+      const isCurrMonth = state.selectedMonth === getCurrentMonthStr();
+
+      const renderPartnerCard = (key, name) => {
+        const paid = acc.partnerMonth[key] || 0;
+        const target = acc.perPartnerMonthly;
+        const diff = paid - target;
+        const pct = target > 0 ? Math.min(100, Math.round((paid / target) * 100)) : 100;
+        let statusHtml = `<span class="status-pill ok">הושלם במלואו ✓</span>`;
+        let fillClass = 'complete';
+        if (diff < -0.5) {
+          statusHtml = `<span class="status-pill short">חסר להשלים ${formatILS(Math.abs(diff))}</span>`;
+          fillClass = 'short';
+        } else if (diff > 0.5) {
+          statusHtml = `<span class="status-pill ok">עודף ${formatILS(diff)}</span>`;
+        }
+        return `
+          <div class="partner-card">
+            <div class="partner-name">${escapeHtml(name)}</div>
+            <div class="partner-nums">${formatILS(paid)} מתוך ${formatILS(target)}</div>
+            <div class="progress-track"><div class="progress-fill ${fillClass}" style="width:${pct}%"></div></div>
+            ${statusHtml}
+          </div>
+        `;
+      };
+
+      const payerLabel = (p) => p === 'user1' ? settings.user1Name : (p === 'user2' ? settings.user2Name : 'הקופה');
+
+      const catHtml = acc.categoryStatus.map(c => `
+        <div class="cat-row">
+          <div>
+            <div class="cat-name">${escapeHtml(c.name)}</div>
+            <div class="cat-meta">הוקצה: ${formatILS(c.allocated)} · הוצא: ${formatILS(c.spent)}</div>
+          </div>
+          <div class="cat-bal ${c.balance < 0 ? 'neg' : 'pos'}">${formatILS(c.balance)}</div>
+        </div>
+      `).join('');
+
+      const txHtml = acc.monthEvents.length === 0
+        ? `<div style="text-align:center; padding:22px 0; color:var(--text-secondary); font-size:14px;">אין תנועות בחודש זה</div>`
+        : acc.monthEvents.map(ev => {
+            const p = ev.payload;
+            const delConfirm = state.deleteConfirmId === ev.recordId;
+            let title = '', sub = '', amtClass = 'neg', amtPrefix = '-';
+
+            if (ev.txType === 'deposit') {
+              title = `הפקדה לקופה — ${escapeHtml(payerLabel(p.payer))}`;
+              sub = formatShortDate(ev.date);
+              amtClass = 'pos';
+              amtPrefix = '+';
+            } else if (ev.txType === 'budget_payment') {
+              title = `${escapeHtml(p.itemName)}`;
+              sub = `${formatShortDate(ev.date)} · שולם ע״י ${escapeHtml(payerLabel(p.payer))}`;
+            } else if (ev.txType === 'expense') {
+              title = `הוצאה: ${escapeHtml(p.itemName || 'כללי')}`;
+              sub = `${formatShortDate(ev.date)} · מהקופה${p.note ? ' · ' + escapeHtml(p.note) : ''}`;
+            } else if (ev.txType === 'exceptional') {
+              title = `<span class="badge-exc">חריגה</span> ${escapeHtml(p.reason)}`;
+              sub = `${formatShortDate(ev.date)} · שולם ע״י ${escapeHtml(payerLabel(p.payer))}`;
+            }
+
+            return `
+              <div class="tx-row">
+                <div class="tx-info">
+                  <div class="tx-title">${title}</div>
+                  <div class="tx-sub">${sub}</div>
+                </div>
+                <div class="tx-right">
+                  <div class="tx-amt ${amtClass}">${amtPrefix}${formatILS(p.amount)}</div>
+                  <button class="btn-danger-soft ${delConfirm ? 'btn-danger-confirm' : ''}"
+                    onclick="handleTwoTapDelete('${ev.recordId}', '${ev.recordType}')">
+                    ${delConfirm ? 'אישור מחיקה?' : 'מחק'}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      el.innerHTML = `
+        <div class="hero-card fund-hero">
+          <div class="hero-label">יתרה נוכחית בקופה</div>
+          <div class="hero-big" style="color:${acc.fundBalance < 0 ? '#FF453A' : '#30D158'}">${formatILS(acc.fundBalance)}</div>
+          <div class="hero-sub">
+            <div>
+              <div style="font-size:12px; opacity:0.75;">סך הכל הופקד</div>
+              <strong style="font-size:16px;">${formatILS(acc.totalDeposited)}</strong>
+            </div>
+            <div style="text-align:left;">
+              <div style="font-size:12px; opacity:0.75;">סך הכל הוצא</div>
+              <strong style="font-size:16px;">${formatILS(acc.totalSpent)}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="month-bar">
+          <button class="month-nav-btn" onclick="changeSelectedMonth(-1)" aria-label="חודש קודם">‹</button>
+          <div class="month-label">
+            ${formatMonthHebrew(state.selectedMonth)}
+            ${!isCurrMonth ? `<button style="font-size:12px;color:var(--ios-blue);margin-right:6px;" onclick="resetToCurrentMonth()">(היום)</button>` : ''}
+          </div>
+          <button class="month-nav-btn" onclick="changeSelectedMonth(1)" aria-label="חודש הבא">›</button>
+        </div>
+
+        <div class="partner-grid">
+          ${renderPartnerCard('user1', settings.user1Name)}
+          ${renderPartnerCard('user2', settings.user2Name)}
+        </div>
+
+        <div class="action-grid">
+          <button class="action-tile" onclick="openDepositSheet()">
+            <span class="tile-icon" style="background:var(--ios-green-soft);color:var(--ios-green);">＋</span>
+            <span>הפקדה לקופה</span>
+          </button>
+          <button class="action-tile" onclick="openExtraExpenseSheet()">
+            <span class="tile-icon" style="background:var(--ios-blue-soft);color:var(--ios-blue);">−</span>
+            <span>הוצאה נוספת</span>
+          </button>
+          <button class="action-tile" onclick="openExceptionalSheet()">
+            <span class="tile-icon" style="background:var(--ios-purple-soft);color:var(--ios-purple);">⚡</span>
+            <span>הוצאה חריגה</span>
+          </button>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title">מצב לפי סעיף (${acc.monthsElapsed} חודשים)</h2>
+        </div>
+        <div class="card">
+          ${catHtml || '<div style="color:var(--text-secondary);font-size:14px;">אין סעיפים</div>'}
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title">תנועות ${formatMonthHebrew(state.selectedMonth)}</h2>
+        </div>
+        <div class="card">
+          <div class="exc-summary-bar">
+            <span>סך הוצאות חריגות בחודש</span>
+            <span>${formatILS(acc.monthExceptionalTotal)}${acc.allExceptionalTotal !== acc.monthExceptionalTotal ? ` (מצטבר: ${formatILS(acc.allExceptionalTotal)})` : ''}</span>
+          </div>
+          ${txHtml}
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       USER ACTIONS & EVENT HANDLERS
+       ========================================================================== */
+    function handleItemEdit(itemId, field, value) {
+      const rec = state.records[itemId];
+      if (!rec) return;
+      const updatedPayload = { ...rec.payload };
+      if (field === 'amount') {
+        const num = Math.max(0, Number(value) || 0);
+        updatedPayload.amount = num;
+        // Automatically update active payment amount if item is already marked as paid
+        const activePay = getActivePaymentForItem(itemId);
+        if (activePay) {
+          upsertRecord(activePay.record_id, 'payment', {
+            ...activePay.payload,
+            amount: num
+          });
+        }
+      } else if (field === 'freq') {
+        updatedPayload.freq = value;
+        const activePay = getActivePaymentForItem(itemId);
+        if (activePay) {
+          upsertRecord(activePay.record_id, 'payment', {
+            ...activePay.payload,
+            freq: value,
+            validUntil: computeValidUntil(activePay.payload.paidAt, value)
+          });
+        }
+      } else {
+        updatedPayload[field] = String(value).trim() || 'סעיף';
+      }
+      upsertRecord(itemId, 'budget_item', updatedPayload);
+      renderAll();
+    }
+
+    function handleItemPayment(itemId, payer) {
+      const itemRec = state.records[itemId];
+      if (!itemRec) return;
+      const activePay = getActivePaymentForItem(itemId);
+
+      if (payer === 'unpaid') {
+        if (activePay) {
+          upsertRecord(activePay.record_id, 'payment', activePay.payload, true);
+          showToast('סומן כלא שולם');
+        }
+      } else if (activePay) {
+        // Update existing active payment without duplicates
+        upsertRecord(activePay.record_id, 'payment', {
+          ...activePay.payload,
+          payer,
+          amount: Number(itemRec.payload.amount) || 0
+        });
+        showToast('סטטוס התשלום עודכן');
+      } else {
+        const today = getTodayStr();
+        const payId = `pay_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        upsertRecord(payId, 'payment', {
+          itemId,
+          payer,
+          amount: Number(itemRec.payload.amount) || 0,
+          paidAt: today,
+          validUntil: computeValidUntil(today, itemRec.payload.freq),
+          freq: itemRec.payload.freq
+        });
+        showToast('התשלום נרשם ✓');
+      }
+      renderAll();
+    }
+
+    function handleTwoTapDelete(recordId, recordType) {
+      if (state.deleteConfirmId === recordId) {
+        clearTimeout(state.deleteConfirmTimer);
+        state.deleteConfirmId = null;
+        const rec = state.records[recordId];
+        if (rec) {
+          upsertRecord(recordId, recordType, rec.payload, true);
+          showToast('נמחק בהצלחה');
+        }
+        renderAll();
+      } else {
+        clearTimeout(state.deleteConfirmTimer);
+        state.deleteConfirmId = recordId;
+        renderAll();
+        state.deleteConfirmTimer = setTimeout(() => {
+          state.deleteConfirmId = null;
+          renderAll();
+        }, 3500);
+      }
+    }
+
+    function changeSelectedMonth(delta) {
+      state.selectedMonth = shiftMonth(state.selectedMonth, delta);
+      renderFundScreen();
+    }
+
+    function resetToCurrentMonth() {
+      state.selectedMonth = getCurrentMonthStr();
+      renderFundScreen();
+    }
+
+    /* ==========================================================================
+       BOTTOM SHEETS (Add Item, Deposit, Extra Expense, Exceptional, Settings)
+       ========================================================================== */
+    function openAddBudgetItemSheet() {
+      const freqOpts = FREQUENCIES.map(f => `<option value="${f.id}" ${f.id === 'monthly' ? 'selected' : ''}>${f.label}</option>`).join('');
+      openSheet('הוספת סעיף תקציב', `
+        <div class="field-group">
+          <label class="field-label">שם הסעיף</label>
+          <input id="new-item-name" class="ios-input" type="text" placeholder="למשל: אינטרנט / חוגים" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">סכום (₪)</label>
+          <input id="new-item-amt" class="ios-input" type="number" inputmode="decimal" step="any" min="0" placeholder="0" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">תדירות תשלום</label>
+          <select id="new-item-freq" class="ios-select">${freqOpts}</select>
+        </div>
+        <button class="btn-primary" onclick="submitNewBudgetItem()">שמור סעיף</button>
+      `);
+    }
+
+    function submitNewBudgetItem() {
+      const name = document.getElementById('new-item-name').value.trim();
+      const amount = Number(document.getElementById('new-item-amt').value) || 0;
+      const freq = document.getElementById('new-item-freq').value;
+      if (!name) { showToast('נא להזין שם סעיף'); return; }
+      const id = `bi_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
+      const maxOrder = getBudgetItems().reduce((m, x) => Math.max(m, x.payload.order || 0), 0);
+      upsertRecord(id, 'budget_item', { name, amount, freq, order: maxOrder + 1 });
+      closeSheet();
+      renderAll();
+      showToast('הסעיף נוסף ✓');
+    }
+
+    function openDepositSheet() {
+      const s = getSettings();
+      openSheet('הפקדה לקופה', `
+        <div class="field-group">
+          <label class="field-label">מי מפקיד?</label>
+          <select id="dep-payer" class="ios-select">
+            <option value="user1">${escapeHtml(s.user1Name)}</option>
+            <option value="user2">${escapeHtml(s.user2Name)}</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">סכום (₪)</label>
+          <input id="dep-amt" class="ios-input" type="number" inputmode="decimal" step="any" min="0" placeholder="0" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">תאריך</label>
+          <input id="dep-date" class="ios-input" type="date" value="${getTodayStr()}" />
+        </div>
+        <button class="btn-primary" onclick="submitDeposit()">הוסף הפקדה</button>
+      `);
+    }
+
+    function submitDeposit() {
+      const payer = document.getElementById('dep-payer').value;
+      const amount = Number(document.getElementById('dep-amt').value) || 0;
+      const date = document.getElementById('dep-date').value || getTodayStr();
+      if (amount <= 0) { showToast('נא להזין סכום גדול מ-0'); return; }
+      upsertRecord(`tx_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`, 'transaction', {
+        txType: 'deposit', payer, amount, date
+      });
+      closeSheet();
+      renderAll();
+      showToast('ההפקדה נרשמה ✓');
+    }
+
+    function openExtraExpenseSheet() {
+      const items = getBudgetItems();
+      const opts = `<option value="general">כללי</option>` + items.map(it =>
+        `<option value="${it.record_id}">${escapeHtml(it.payload.name)}</option>`
+      ).join('');
+      openSheet('הוצאה נוספת מהקופה', `
+        <div class="field-group">
+          <label class="field-label">סעיף</label>
+          <select id="exp-item" class="ios-select">${opts}</select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">סכום (₪)</label>
+          <input id="exp-amt" class="ios-input" type="number" inputmode="decimal" step="any" min="0" placeholder="0" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">הערה</label>
+          <input id="exp-note" class="ios-input" type="text" placeholder="פירוט קצר (אופציונלי)" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">תאריך</label>
+          <input id="exp-date" class="ios-input" type="date" value="${getTodayStr()}" />
+        </div>
+        <button class="btn-primary" onclick="submitExtraExpense()">שמור הוצאה</button>
+      `);
+    }
+
+    function submitExtraExpense() {
+      const itemId = document.getElementById('exp-item').value;
+      const amount = Number(document.getElementById('exp-amt').value) || 0;
+      const note = document.getElementById('exp-note').value.trim();
+      const date = document.getElementById('exp-date').value || getTodayStr();
+      if (amount <= 0) { showToast('נא להזין סכום גדול מ-0'); return; }
+      const itemName = itemId === 'general' ? 'כללי' : (state.records[itemId]?.payload.name || 'כללי');
+      upsertRecord(`tx_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`, 'transaction', {
+        txType: 'expense', itemId, itemName, amount, note, date, payer: 'fund'
+      });
+      closeSheet();
+      renderAll();
+      showToast('ההוצאה נרשמה ✓');
+    }
+
+    function openExceptionalSheet() {
+      const s = getSettings();
+      openSheet('הוצאה חריגה', `
+        <div class="field-group">
+          <label class="field-label">סיבת ההוצאה החריגה</label>
+          <input id="exc-reason" class="ios-input" type="text" placeholder="למשל: תיקון מזגן / טיפול רכב" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">סכום (₪)</label>
+          <input id="exc-amt" class="ios-input" type="number" inputmode="decimal" step="any" min="0" placeholder="0" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">מי שילם?</label>
+          <select id="exc-payer" class="ios-select">
+            <option value="fund">הקופה</option>
+            <option value="user1">${escapeHtml(s.user1Name)}</option>
+            <option value="user2">${escapeHtml(s.user2Name)}</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">תאריך</label>
+          <input id="exc-date" class="ios-input" type="date" value="${getTodayStr()}" />
+        </div>
+        <button class="btn-primary" onclick="submitExceptional()">שמור הוצאה חריגה</button>
+      `);
+    }
+
+    function submitExceptional() {
+      const reason = document.getElementById('exc-reason').value.trim();
+      const amount = Number(document.getElementById('exc-amt').value) || 0;
+      const payer = document.getElementById('exc-payer').value;
+      const date = document.getElementById('exc-date').value || getTodayStr();
+      if (!reason) { showToast('נא להזין סיבה'); return; }
+      if (amount <= 0) { showToast('נא להזין סכום גדול מ-0'); return; }
+      upsertRecord(`tx_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`, 'transaction', {
+        txType: 'exceptional', reason, amount, payer, date
+      });
+      closeSheet();
+      renderAll();
+      showToast('ההוצאה החריגה נרשמה ✓');
+    }
+
+    function openSettingsSheet() {
+      const s = getSettings();
+      const creds = getSupabaseCreds();
+      const theme = localStorage.getItem(LS.THEME) || 'auto';
+
+      openSheet('הגדרות', `
+        <div class="field-group">
+          <label class="field-label">שם משתמש 1</label>
+          <input id="set-u1" class="ios-input" type="text" value="${escapeHtml(s.user1Name)}" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">שם משתמש 2</label>
+          <input id="set-u2" class="ios-input" type="text" value="${escapeHtml(s.user2Name)}" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">חודש תחילת הקופה</label>
+          <input id="set-start" class="ios-input" type="month" value="${s.startMonth || getCurrentMonthStr()}" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">ערכת נושא</label>
+          <div class="segmented">
+            <button class="${theme === 'auto' ? 'active' : ''}" onclick="setTheme('auto', this)">אוטומטי</button>
+            <button class="${theme === 'light' ? 'active' : ''}" onclick="setTheme('light', this)">בהיר</button>
+            <button class="${theme === 'dark' ? 'active' : ''}" onclick="setTheme('dark', this)">כהה</button>
+          </div>
+        </div>
+        <button class="btn-primary" style="margin-bottom:18px;" onclick="saveGeneralSettings()">שמור הגדרות</button>
+
+        <hr style="border:none;border-top:0.5px solid var(--separator);margin:16px 0;" />
+
+        <h3 style="margin:0 0 10px; font-size:16px;">סנכרון Supabase</h3>
+        <div class="field-group">
+          <label class="field-label">Project URL</label>
+          <input id="set-sb-url" class="ios-input" dir="ltr" type="url" value="${escapeHtml(creds.url)}" placeholder="https://xxxx.supabase.co" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Anon Public Key</label>
+          <input id="set-sb-key" class="ios-input" dir="ltr" type="text" value="${escapeHtml(creds.key)}" placeholder="eyJhbGciOi..." />
+        </div>
+        <div class="field-group">
+          <label class="field-label">עדכון קוד סודי משותף (אופציונלי)</label>
+          <input id="set-passcode" class="ios-input" type="password" placeholder="השאר ריק כדי לא לשנות" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;">
+          <button class="btn-secondary" onclick="saveSupabaseSettings()">שמור וסנכרן</button>
+          <button class="btn-secondary" onclick="syncNow(true)">סנכרן עכשיו</button>
+        </div>
+
+        <details style="margin-bottom:16px;">
+          <summary style="font-size:13px;font-weight:600;color:var(--ios-blue);cursor:pointer;">קוד SQL להקמת הטבלה ב-Supabase</summary>
+          <div style="margin-top:8px;">
+            <div class="sql-box">${escapeHtml(SUPABASE_SQL)}</div>
+            <button class="btn-secondary" onclick="copySqlCode()">העתק קוד SQL</button>
+          </div>
+        </details>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button class="btn-secondary" onclick="exportBackupJson()">ייצוא גיבוי JSON</button>
+          <button class="btn-secondary" onclick="document.getElementById('import-json-file').click()">ייבוא גיבוי</button>
+          <input id="import-json-file" type="file" accept="application/json" class="hidden" onchange="importBackupJson(event)" />
+        </div>
+      `);
+    }
+
+    function saveGeneralSettings() {
+      const user1Name = document.getElementById('set-u1').value.trim() || 'אליהו';
+      const user2Name = document.getElementById('set-u2').value.trim() || 'מלכה';
+      const startMonth = document.getElementById('set-start').value || getCurrentMonthStr();
+      upsertRecord('app_settings', 'settings', { user1Name, user2Name, startMonth });
+      closeSheet();
+      renderAll();
+      showToast('ההגדרות נשמרו ✓');
+    }
+
+    async function saveSupabaseSettings() {
+      const url = document.getElementById('set-sb-url').value.trim();
+      const key = document.getElementById('set-sb-key').value.trim();
+      const pass = document.getElementById('set-passcode').value.trim();
+      localStorage.setItem(LS.SB_URL, url);
+      localStorage.setItem(LS.SB_KEY, key);
+      if (pass.length >= 4) {
+        state.roomHash = await sha256Hex('hb_v1_' + pass);
+        localStorage.setItem(LS.ROOM_HASH, state.roomHash);
+        state.lastSyncTs = 0;
+        Object.keys(state.records).forEach(id => state.pendingSync.add(id));
+        persistLocalData();
+      }
+      localStorage.removeItem(LS.LOCAL);
+      showToast('הגדרות Supabase נשמרו');
+      syncNow(true);
+    }
+
+    function copySqlCode() {
+      const ta = document.createElement('textarea');
+      ta.value = SUPABASE_SQL;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('קוד ה-SQL הועתק ✓');
+      } catch (e) {
+        showToast('לא ניתן להעתיק אוטומטית');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state.records, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `kupat-habayit-${getTodayStr()}.json`;
+      a.click();
+      showToast('קובץ גיבוי ירד ✓');
+    }
+
+    function importBackupJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (typeof parsed !== 'object' || !parsed) throw new Error('Invalid');
+          Object.values(parsed).forEach(rec => {
+            if (rec && rec.record_id) {
+              state.records[rec.record_id] = { ...rec, updated_at: Date.now() };
+              state.pendingSync.add(rec.record_id);
+            }
+          });
+          persistLocalData();
+          renderAll();
+          closeSheet();
+          showToast('הגיבוי יובא בהצלחה ✓');
+          scheduleSync();
+        } catch (err) {
+          showToast('קובץ גיבוי לא תקין');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* ==========================================================================
+       BOTTOM SHEET CONTROLLER (1:1 Pointer Drag-to-Dismiss + Rubber-banding)
+       ========================================================================== */
+    const sheetBackdrop = document.getElementById('sheet-backdrop');
+    const sheetPanel = document.getElementById('sheet-panel');
+    const sheetHandleArea = document.getElementById('sheet-handle-area');
+
+    function openSheet(title, html) {
+      document.getElementById('sheet-title').textContent = title;
+      document.getElementById('sheet-body').innerHTML = html;
+      sheetPanel.style.transform = '';
+      sheetBackdrop.classList.add('open');
+      sheetBackdrop.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeSheet() {
+      sheetBackdrop.classList.remove('open');
+      sheetBackdrop.setAttribute('aria-hidden', 'true');
+      sheetPanel.style.transform = '';
+    }
+
+    document.getElementById('sheet-close-btn').addEventListener('click', closeSheet);
+    sheetBackdrop.addEventListener('click', e => {
+      if (e.target === sheetBackdrop) closeSheet();
+    });
+
+    // 1:1 Pointer Events Drag-to-Dismiss
+    let dragStartY = 0, dragCurrentY = 0, dragStartTime = 0, isDraggingSheet = false;
+    sheetHandleArea.addEventListener('pointerdown', e => {
+      isDraggingSheet = true;
+      dragStartY = e.clientY;
+      dragCurrentY = 0;
+      dragStartTime = performance.now();
+      sheetPanel.classList.add('dragging');
+      sheetHandleArea.setPointerCapture(e.pointerId);
+    });
+
+    sheetHandleArea.addEventListener('pointermove', e => {
+      if (!isDraggingSheet) return;
+      const dy = e.clientY - dragStartY;
+      // Rubber-banding when dragging upward
+      dragCurrentY = dy < 0 ? dy * 0.2 : dy;
+      sheetPanel.style.transform = `translateY(${dragCurrentY}px)`;
+    });
+
+    sheetHandleArea.addEventListener('pointerup', e => {
+      if (!isDraggingSheet) return;
+      isDraggingSheet = false;
+      sheetPanel.classList.remove('dragging');
+      const dt = Math.max(1, performance.now() - dragStartTime);
+      const velocity = dragCurrentY / dt;
+      if (dragCurrentY > 110 || velocity > 0.55) {
+        closeSheet();
+      } else {
+        sheetPanel.style.transform = '';
+      }
+    });
+
+    /* ==========================================================================
+       THEME, TOAST, PWA ICON & MANIFEST
+       ========================================================================== */
+    function applyTheme(mode) {
+      const root = document.documentElement;
+      if (mode === 'dark') root.setAttribute('data-theme', 'dark');
+      else if (mode === 'light') root.setAttribute('data-theme', 'light');
+      else root.removeAttribute('data-theme');
+
+      const isDark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#000000' : '#F2F2F7');
+    }
+
+    function setTheme(mode, btn) {
+      localStorage.setItem(LS.THEME, mode);
+      applyTheme(mode);
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function setupPwaAssets() {
+      try {
+        // Dynamic Apple Touch Icon via Canvas
+        const c = document.createElement('canvas');
+        c.width = 180; c.height = 180;
+        const ctx = c.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 180, 180);
+        grad.addColorStop(0, '#007AFF');
+        grad.addColorStop(1, '#5856D6');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 180, 180);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 82px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('₪', 90, 96);
+        const iconUrl = c.toDataURL('image/png');
+        document.getElementById('apple-touch-icon-link').href = iconUrl;
+
+        // Inline Web App Manifest
+        const manifest = {
+          name: 'קופת הבית',
+          short_name: 'קופת הבית',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#F2F2F7',
+          theme_color: '#007AFF',
+          dir: 'rtl',
+          lang: 'he',
+          icons: [{ src: iconUrl, sizes: '180x180', type: 'image/png' }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        document.getElementById('pwa-manifest-link').href = URL.createObjectURL(blob);
+      } catch (e) { /* non-critical */ }
+    }
+
+    /* ==========================================================================
+       INITIALIZATION & PASSCODE GATE
+       ========================================================================== */
+    function switchTab(tab) {
+      state.tab = tab;
+      document.getElementById('screen-budget').classList.toggle('hidden', tab !== 'budget');
+      document.getElementById('screen-fund').classList.toggle('hidden', tab !== 'fund');
+      document.getElementById('nav-title').textContent = tab === 'budget' ? 'תקציב הבית' : 'קופת הבית';
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    async function initApp() {
+      setupPwaAssets();
+      applyTheme(localStorage.getItem(LS.THEME) || 'auto');
+      loadLocalData();
+
+      // Navigation & Global Listeners
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById('open-settings-btn').addEventListener('click', openSettingsSheet);
+      document.getElementById('sync-pill').addEventListener('click', () => syncNow(true));
+
+      // Passcode Gate Logic
+      const gate = document.getElementById('gate-screen');
+      const isLocalMode = localStorage.getItem(LS.LOCAL) === '1';
+
+      if (!state.roomHash && !isLocalMode) {
+        gate.classList.remove('hidden');
+        document.getElementById('gate-enter-btn').addEventListener('click', async () => {
+          const pass = document.getElementById('gate-passcode').value.trim();
+          if (pass.length < 4) { showToast('נא להזין קוד של לפחות 4 תווים'); return; }
+          const sbUrl = document.getElementById('gate-sb-url').value.trim();
+          const sbKey = document.getElementById('gate-sb-key').value.trim();
+          if (sbUrl) localStorage.setItem(LS.SB_URL, sbUrl);
+          if (sbKey) localStorage.setItem(LS.SB_KEY, sbKey);
+          state.roomHash = await sha256Hex('hb_v1_' + pass);
+          localStorage.setItem(LS.ROOM_HASH, state.roomHash);
+          gate.classList.add('hidden');
+          ensureDefaultsIfEmpty();
+          renderAll();
+          syncNow();
+        });
+        document.getElementById('gate-local-btn').addEventListener('click', () => {
+          localStorage.setItem(LS.LOCAL, '1');
+          gate.classList.add('hidden');
+          ensureDefaultsIfEmpty();
+          renderAll();
+          updateSyncPill('local', 'מצב מקומי');
+        });
+      } else {
+        ensureDefaultsIfEmpty();
+        renderAll();
+        syncNow();
+      }
+
+      // Automatic background sync every 5 seconds + online/focus/visibility triggers
+      setInterval(() => syncNow(), 5000);
+      window.addEventListener('online', () => syncNow());
+      window.addEventListener('focus', () => syncNow());
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') syncNow();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
